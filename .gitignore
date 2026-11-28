@@ -1,0 +1,25 @@
+# Données volumineuses : régénérées par python -m src.data.generate_dataset
+data/raw/
+data/processed/
+
+# Modèles entraînés : régénérés par python -m src.pipeline
+models/*.joblib
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Systèmes
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
+kaggle.json

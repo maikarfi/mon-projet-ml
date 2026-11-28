@@ -1,0 +1,564 @@
+{
+  "qualite": [
+    {
+      "controle": "Lignes",
+      "valeur": 308056,
+      "traitement": ""
+    },
+    {
+      "controle": "Doublons exacts",
+      "valeur": 308,
+      "traitement": "à supprimer"
+    },
+    {
+      "controle": "Identifiants de transaction en double",
+      "valeur": 308,
+      "traitement": "copies de lignes"
+    },
+    {
+      "controle": "Montants nuls ou négatifs",
+      "valeur": 132,
+      "traitement": "erreurs techniques"
+    },
+    {
+      "controle": "Codes pays hors norme",
+      "valeur": 905,
+      "traitement": "casse à corriger"
+    },
+    {
+      "controle": "Appareil manquant",
+      "valeur": 4611,
+      "traitement": "imputer et signaler"
+    },
+    {
+      "controle": "Ancienneté du compte manquante",
+      "valeur": 2493,
+      "traitement": "imputer par la médiane KYC"
+    },
+    {
+      "controle": "Distance manquante",
+      "valeur": 3061,
+      "traitement": "imputer par la médiane"
+    },
+    {
+      "controle": "Information SIM absente",
+      "valeur": 303413,
+      "traitement": "absence normale : variable indicatrice"
+    }
+  ],
+  "nettoyage": {
+    "lignes_initiales": 308056,
+    "doublons_supprimes": 308,
+    "montants_nuls_supprimes": 132,
+    "lignes_finales": 307616
+  },
+  "test_montants": {
+    "U": 242422691.5,
+    "p_valeur": 1.0106801289819154e-175,
+    "mediane_fraude": 38700.0,
+    "mediane_legitime": 10025.0,
+    "effet_r_rang_biserial": 0.38467857882754064,
+    "shapiro_log_montant_p": 0.04587096193738839
+  },
+  "tests_independance": [
+    {
+      "variable": "tx_type",
+      "chi2": 1196.7522466527985,
+      "ddl": 6,
+      "p_valeur": 2.4150249774484317e-255,
+      "V_Cramer": 0.07835107535358411
+    },
+    {
+      "variable": "channel",
+      "chi2": 494.39285982595584,
+      "ddl": 3,
+      "p_valeur": 7.830806439952073e-107,
+      "V_Cramer": 0.05035921256291635
+    },
+    {
+      "variable": "sender_country",
+      "chi2": 24.10379977835953,
+      "ddl": 7,
+      "p_valeur": 0.0010924574529656756,
+      "V_Cramer": 0.01111950850364306
+    },
+    {
+      "variable": "sender_kyc_level",
+      "chi2": 144.6900191451213,
+      "ddl": 2,
+      "p_valeur": 3.810320869270541e-32,
+      "V_Cramer": 0.027243451177254425
+    }
+  ],
+  "decoupage": {
+    "apprentissage": {
+      "operations": 194946,
+      "fraudes": 1813,
+      "taux": 0.009300011285176407,
+      "debut": "2026-01-01 00:05:19",
+      "fin": "2026-02-07 23:59:59"
+    },
+    "validation": {
+      "operations": 53157,
+      "fraudes": 513,
+      "taux": 0.009650657486314126,
+      "debut": "2026-02-08 00:00:13.018592354",
+      "fin": "2026-02-17 23:59:51"
+    },
+    "test": {
+      "operations": 59513,
+      "fraudes": 523,
+      "taux": 0.00878799590005545,
+      "debut": "2026-02-18 00:02:50",
+      "fin": "2026-02-28 23:59:31"
+    }
+  },
+  "logit": {
+    "pseudo_R2": 0.44892850988976707,
+    "AIC": 11357.854989443642,
+    "coefficients": [
+      {
+        "variable": "const",
+        "coefficient": -5.6942,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 0.0034,
+        "RC_ic_bas": 0.0022,
+        "RC_ic_haut": 0.0052
+      },
+      {
+        "variable": "log_amount",
+        "coefficient": -0.1768,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 0.838,
+        "RC_ic_bas": 0.7988,
+        "RC_ic_haut": 0.879
+      },
+      {
+        "variable": "amount_to_balance",
+        "coefficient": 1.7608,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 5.8173,
+        "RC_ic_bas": 4.6603,
+        "RC_ic_haut": 7.2615
+      },
+      {
+        "variable": "is_night",
+        "coefficient": 1.7026,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 5.4882,
+        "RC_ic_bas": 4.7368,
+        "RC_ic_haut": 6.3587
+      },
+      {
+        "variable": "device_recent_1d",
+        "coefficient": 3.1089,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 22.3958,
+        "RC_ic_bas": 19.6224,
+        "RC_ic_haut": 25.5612
+      },
+      {
+        "variable": "is_new_receiver",
+        "coefficient": 0.5403,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 1.7165,
+        "RC_ic_bas": 1.4599,
+        "RC_ic_haut": 2.0181
+      },
+      {
+        "variable": "receiver_young_account",
+        "coefficient": 3.034,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 20.7801,
+        "RC_ic_bas": 16.6788,
+        "RC_ic_haut": 25.8899
+      },
+      {
+        "variable": "sim_swap_lt_2d",
+        "coefficient": 4.0481,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 57.2897,
+        "RC_ic_bas": 44.0124,
+        "RC_ic_haut": 74.5724
+      },
+      {
+        "variable": "near_kyc_cap",
+        "coefficient": 4.5471,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 94.3575,
+        "RC_ic_bas": 77.6427,
+        "RC_ic_haut": 114.6707
+      },
+      {
+        "variable": "cashout_after_credit_1h",
+        "coefficient": 2.0852,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 8.0458,
+        "RC_ic_bas": 6.8007,
+        "RC_ic_haut": 9.5189
+      },
+      {
+        "variable": "is_interop",
+        "coefficient": 0.6897,
+        "p_valeur": 0.0,
+        "rapport_de_cotes": 1.993,
+        "RC_ic_bas": 1.6148,
+        "RC_ic_haut": 2.4599
+      }
+    ]
+  },
+  "comparaison_validation": [
+    {
+      "modele": "LightGBM",
+      "PR-AUC": 0.9142,
+      "ROC-AUC": 0.998,
+      "Precision": 0.7521,
+      "Rappel": 0.8869,
+      "F1": 0.814,
+      "rappel_a_precision_80": 0.8674,
+      "secondes": 7.0
+    },
+    {
+      "modele": "XGBoost",
+      "PR-AUC": 0.9116,
+      "ROC-AUC": 0.9982,
+      "Precision": 0.7062,
+      "Rappel": 0.8947,
+      "F1": 0.7893,
+      "rappel_a_precision_80": 0.846,
+      "secondes": 13.4
+    },
+    {
+      "modele": "Foret aleatoire",
+      "PR-AUC": 0.8819,
+      "ROC-AUC": 0.9973,
+      "Precision": 0.8727,
+      "Rappel": 0.7485,
+      "F1": 0.8059,
+      "rappel_a_precision_80": 0.7953,
+      "secondes": 42.9
+    },
+    {
+      "modele": "Regression logistique + SMOTE",
+      "PR-AUC": 0.7389,
+      "ROC-AUC": 0.9873,
+      "Precision": 0.4572,
+      "Rappel": 0.7914,
+      "F1": 0.5796,
+      "rappel_a_precision_80": 0.5517,
+      "secondes": 3.5
+    },
+    {
+      "modele": "Regression logistique",
+      "PR-AUC": 0.7054,
+      "ROC-AUC": 0.9889,
+      "Precision": 0.17,
+      "Rappel": 0.9493,
+      "F1": 0.2883,
+      "rappel_a_precision_80": 0.5244,
+      "secondes": 3.8
+    },
+    {
+      "modele": "Isolation Forest (non supervisé)",
+      "PR-AUC": 0.3546,
+      "ROC-AUC": 0.8622,
+      "Precision": 1.0,
+      "Rappel": 0.0097,
+      "F1": 0.0193,
+      "rappel_a_precision_80": 0.152,
+      "secondes": NaN
+    },
+    {
+      "modele": "Règles actuelles",
+      "PR-AUC": 0.0273,
+      "ROC-AUC": 0.5607,
+      "Precision": 0.147,
+      "Rappel": 0.1287,
+      "F1": 0.1372,
+      "rappel_a_precision_80": 0.0,
+      "secondes": 0.0
+    },
+    {
+      "modele": "Naif (classe majoritaire)",
+      "PR-AUC": 0.0097,
+      "ROC-AUC": 0.5,
+      "Precision": 0.0,
+      "Rappel": 0.0,
+      "F1": 0.0,
+      "rappel_a_precision_80": 0.0,
+      "secondes": 0.0
+    }
+  ],
+  "optuna": {
+    "meilleurs_parametres": {
+      "n_estimators": 800,
+      "learning_rate": 0.03191223868379509,
+      "num_leaves": 79,
+      "min_child_samples": 98,
+      "reg_lambda": 0.5617215653578462,
+      "colsample_bytree": 0.8866752513128644,
+      "scale_pos_weight": 2.2814479383536166
+    },
+    "pr_auc_validation": 0.9262614508250848
+  },
+  "seuil_optimal": 0.0007962143411069948,
+  "test": {
+    "modele": {
+      "PR-AUC": 0.8930377225187076,
+      "ROC-AUC": 0.9983479391944124,
+      "Precision": 0.3734409391049156,
+      "Rappel": 0.9732313575525813,
+      "F1": 0.5397667020148462,
+      "PR-AUC_IC95": [
+        0.8712964285229079,
+        0.9119426720188994
+      ],
+      "rappel_a_precision_80": 0.8126195028680688
+    },
+    "regles": {
+      "PR-AUC": 0.012276636898323683,
+      "ROC-AUC": 0.527463318960306,
+      "Precision": 0.06407766990291262,
+      "Rappel": 0.06309751434034416,
+      "F1": 0.06358381502890173
+    },
+    "economie": {
+      "jours": 11,
+      "alertes_par_jour_modele": 123.9090909090909,
+      "alertes_par_jour_regles": 46.81818181818182,
+      "montant_fraude_total_xof": 31447050.0,
+      "montant_arrete_modele_xof": 31094325.0,
+      "montant_arrete_regles_xof": 7970350.0
+    },
+    "mcnemar_modele_vs_regles": {
+      "statistique": 6.42969696969697,
+      "p_valeur": 0.011222772446807227,
+      "table": [
+        [
+          "57768",
+          "877"
+        ],
+        [
+          "773",
+          "95"
+        ]
+      ]
+    }
+  },
+  "rappel_par_scenario": [
+    {
+      "fraud_scenario": "ATO_SIM_SWAP",
+      "alerte": 0.988,
+      "regle": 0.0
+    },
+    {
+      "fraud_scenario": "INGENIERIE_SOCIALE",
+      "alerte": 0.855,
+      "regle": 0.014
+    },
+    {
+      "fraud_scenario": "RETRAIT_MULE",
+      "alerte": 0.99,
+      "regle": 0.043
+    },
+    {
+      "fraud_scenario": "STRUCTURATION",
+      "alerte": 1.0,
+      "regle": 0.288
+    }
+  ],
+  "equite_pays": [
+    {
+      "sender_country": "BF",
+      "operations": 5809,
+      "fraudes": 69,
+      "rappel": 0.957,
+      "taux_alerte": 0.029,
+      "precision": 0.391
+    },
+    {
+      "sender_country": "BJ",
+      "operations": 4685,
+      "fraudes": 37,
+      "rappel": 1.0,
+      "taux_alerte": 0.025,
+      "precision": 0.311
+    },
+    {
+      "sender_country": "CI",
+      "operations": 17863,
+      "fraudes": 145,
+      "rappel": 0.966,
+      "taux_alerte": 0.022,
+      "precision": 0.36
+    },
+    {
+      "sender_country": "GW",
+      "operations": 1890,
+      "fraudes": 14,
+      "rappel": 1.0,
+      "taux_alerte": 0.023,
+      "precision": 0.326
+    },
+    {
+      "sender_country": "ML",
+      "operations": 6997,
+      "fraudes": 62,
+      "rappel": 0.968,
+      "taux_alerte": 0.021,
+      "precision": 0.417
+    },
+    {
+      "sender_country": "NE",
+      "operations": 4333,
+      "fraudes": 27,
+      "rappel": 1.0,
+      "taux_alerte": 0.023,
+      "precision": 0.27
+    },
+    {
+      "sender_country": "SN",
+      "operations": 13070,
+      "fraudes": 100,
+      "rappel": 0.97,
+      "taux_alerte": 0.02,
+      "precision": 0.367
+    },
+    {
+      "sender_country": "TG",
+      "operations": 4866,
+      "fraudes": 69,
+      "rappel": 0.986,
+      "taux_alerte": 0.028,
+      "precision": 0.504
+    }
+  ],
+  "equite_kyc": [
+    {
+      "sender_kyc_level": 1,
+      "operations": 32360,
+      "fraudes": 325,
+      "rappel": 0.978,
+      "taux_alerte": 0.034,
+      "precision": 0.291
+    },
+    {
+      "sender_kyc_level": 2,
+      "operations": 21187,
+      "fraudes": 161,
+      "rappel": 0.957,
+      "taux_alerte": 0.01,
+      "precision": 0.7
+    },
+    {
+      "sender_kyc_level": 3,
+      "operations": 5966,
+      "fraudes": 37,
+      "rappel": 1.0,
+      "taux_alerte": 0.009,
+      "precision": 0.712
+    }
+  ],
+  "psi": {
+    "log_amount": 0.0001,
+    "amount_to_balance": 0.0004,
+    "sender_n_24h": 0.0004,
+    "receiver_in_degree_g": 0.0143,
+    "minutes_since_last_credit": 0.1381,
+    "hour": 0.0006
+  },
+  "shap_top": [
+    {
+      "variable": "amount_to_balance",
+      "shap_moyen_abs": 1.1974
+    },
+    {
+      "variable": "receiver_in_out_ratio_g",
+      "shap_moyen_abs": 0.4903
+    },
+    {
+      "variable": "hour",
+      "shap_moyen_abs": 0.4752
+    },
+    {
+      "variable": "minutes_since_last_credit",
+      "shap_moyen_abs": 0.4632
+    },
+    {
+      "variable": "minutes_since_prev_tx",
+      "shap_moyen_abs": 0.4448
+    },
+    {
+      "variable": "device_recent_1d",
+      "shap_moyen_abs": 0.4268
+    },
+    {
+      "variable": "distance_from_home_km",
+      "shap_moyen_abs": 0.3943
+    },
+    {
+      "variable": "sender_account_age_days",
+      "shap_moyen_abs": 0.3378
+    },
+    {
+      "variable": "sender_out_degree_g",
+      "shap_moyen_abs": 0.3195
+    },
+    {
+      "variable": "amount_vs_sender_mean",
+      "shap_moyen_abs": 0.3106
+    },
+    {
+      "variable": "log_amount",
+      "shap_moyen_abs": 0.3053
+    },
+    {
+      "variable": "old_balance_sender",
+      "shap_moyen_abs": 0.3041
+    },
+    {
+      "variable": "receiver_account_age_f",
+      "shap_moyen_abs": 0.3003
+    },
+    {
+      "variable": "sender_kyc_level",
+      "shap_moyen_abs": 0.2857
+    },
+    {
+      "variable": "tx_type",
+      "shap_moyen_abs": 0.2547
+    }
+  ],
+  "exemple_alerte": {
+    "transaction_id": "T00248625",
+    "score": 0.9987601879412238,
+    "raisons": [
+      {
+        "variable": "days_since_sim_swap_f",
+        "valeur": "0.76",
+        "contribution_shap": "6.071651706282799"
+      },
+      {
+        "variable": "device_recent_1d",
+        "valeur": "1",
+        "contribution_shap": "4.003969470778545"
+      },
+      {
+        "variable": "receiver_in_out_ratio_g",
+        "valeur": "4.0",
+        "contribution_shap": "2.979753396127852"
+      },
+      {
+        "variable": "receiver_account_age_f",
+        "valeur": "51.0",
+        "contribution_shap": "2.3037719137100203"
+      },
+      {
+        "variable": "distance_from_home_km",
+        "valeur": "15.9",
+        "contribution_shap": "1.7409339747035868"
+      }
+    ]
+  },
+  "duree_secondes": 584.3
+}

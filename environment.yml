@@ -1,0 +1,24 @@
+name: fraude-uemoa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - pyarrow
+  - scipy
+  - statsmodels
+  - matplotlib
+  - seaborn
+  - plotly
+  - scikit-learn
+  - imbalanced-learn
+  - xgboost
+  - lightgbm
+  - optuna
+  - shap
+  - networkx
+  - jupyterlab
+  - nbconvert
+  - joblib
+  - pytest

@@ -1,0 +1,29 @@
+# Calcul et données
+numpy>=2.0
+pandas>=2.2
+pyarrow>=15
+scipy>=1.13
+statsmodels>=0.14
+
+# Visualisation
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+
+# Apprentissage automatique
+scikit-learn>=1.5
+imbalanced-learn>=0.12
+xgboost>=2.0
+lightgbm>=4.3
+optuna>=3.6
+shap>=0.45
+
+# Graphes
+networkx>=3.2
+
+# Notebooks, sauvegarde, tests
+jupyter
+nbformat
+nbconvert
+joblib
+pytest
